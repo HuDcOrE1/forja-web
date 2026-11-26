@@ -1,11 +1,22 @@
 .header {
   background: #111827 !important;
-
   color: white;
-
-  height: 72px;
-
+  min-height: 72px;
   padding: 0 1.5rem;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 0.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
 }
 
 .brand {
@@ -84,4 +95,40 @@
 
 .btn-logout:hover {
   background: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .header {
+    min-height: 64px;
+    height: 64px;
+    padding: 0 0.75rem;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .titulo {
+    font-size: 1.1rem;
+  }
+
+  .subtitulo {
+    display: none;
+  }
+
+  .usuario-info {
+    display: none;
+  }
+
+  .usuario {
+    gap: 0.25rem;
+  }
+
+  .btn-logout {
+    padding: 0.5rem 0.65rem;
+  }
 }

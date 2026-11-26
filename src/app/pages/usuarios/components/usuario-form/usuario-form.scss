@@ -91,3 +91,18 @@ form {
 
   cursor: pointer;
 }
+
+@media (max-width: 768px) {
+  .form-grid,
+  .perfil-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions .btn-primary {
+    width: 100%;
+  }
+}

@@ -185,12 +185,12 @@ export class RelatoriosComponent implements OnInit {
   }
 
   private carregarOpcoes(): void {
-    this.raiaService.listar().subscribe({
+    this.raiaService.listarOpcoes().subscribe({
       next: (raias) => (this.raiasDisponiveis = raias),
       error: () => (this.erroOpcoes = 'Não foi possível carregar a lista de raias.'),
     });
 
-    this.categoriaService.listar().subscribe({
+    this.categoriaService.listarOpcoes().subscribe({
       next: (categorias) => (this.categoriasDisponiveis = categorias),
       error: () => (this.erroOpcoes = 'Não foi possível carregar as categorias.'),
     });

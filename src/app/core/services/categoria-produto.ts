@@ -10,6 +10,8 @@ import { CategoriaProdutoRequest } from '../models/categoria-produto-request';
 
 import { CategoriaProdutoResponse } from '../models/categoria-produto-response';
 
+import { PageResponse } from '../models/page-response';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -18,8 +20,27 @@ export class CategoriaProdutoService {
 
   private readonly API = `${environment.apiUrl}/categorias-produto`;
 
-  listar(): Observable<CategoriaProdutoResponse[]> {
-    return this.http.get<CategoriaProdutoResponse[]>(this.API);
+  listar(
+    page = 0,
+    size = 20,
+    termo?: string,
+  ): Observable<PageResponse<CategoriaProdutoResponse>> {
+    const params: Record<string, string> = {
+      page: String(page),
+      size: String(size),
+    };
+
+    if (termo?.trim()) {
+      params['termo'] = termo;
+    }
+
+    return this.http.get<PageResponse<CategoriaProdutoResponse>>(this.API, {
+      params,
+    });
+  }
+
+  listarOpcoes(): Observable<CategoriaProdutoResponse[]> {
+    return this.http.get<CategoriaProdutoResponse[]>(`${this.API}/opcoes`);
   }
 
   obterPorId(id: number): Observable<CategoriaProdutoResponse> {

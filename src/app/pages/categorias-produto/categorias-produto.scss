@@ -104,6 +104,18 @@
   cursor: not-allowed;
 }
 
+.resultado-info {
+  margin-top: 1rem;
+
+  text-align: center;
+
+  color: #4b5563;
+}
+
+.resultado-info strong {
+  color: #111827;
+}
+
 @media (max-width: 768px) {
   .page-header {
     flex-direction: column;

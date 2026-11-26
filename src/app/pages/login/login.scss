@@ -1,5 +1,7 @@
 .login-container {
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1rem;
 
   display: flex;
 
@@ -11,8 +13,7 @@
 }
 
 .login-card {
-  width: 400px;
-
+  width: min(400px, 100%);
   padding: 2rem;
 }
 

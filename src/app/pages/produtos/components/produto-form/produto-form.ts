@@ -96,7 +96,7 @@ export class ProdutoFormComponent implements OnInit {
   }
 
   private carregarCategorias(): void {
-    this.categoriaService.listar().subscribe((categorias) => {
+    this.categoriaService.listarOpcoes().subscribe((categorias) => {
       this.categorias = categorias;
     });
   }

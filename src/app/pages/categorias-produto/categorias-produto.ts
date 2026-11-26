@@ -8,6 +8,8 @@ import { RouterLink } from '@angular/router';
 
 import { CategoriaProdutoResponse } from '../../core/models/categoria-produto-response';
 
+import { PageResponse } from '../../core/models/page-response';
+
 import { CategoriaListComponent } from './components/categoria-list/categoria-list';
 import { CategoriaProdutoService } from '../../core/services/categoria-produto';
 
@@ -23,67 +25,46 @@ export class CategoriasProdutoComponent implements OnInit {
 
   categorias: CategoriaProdutoResponse[] = [];
 
-  categoriasFiltradas: CategoriaProdutoResponse[] = [];
-
   termoPesquisa = '';
 
-  paginaAtual = 1;
+  paginaAtual = 0;
 
   itensPorPagina = 10;
+
+  totalPaginas = 0;
+
+  totalElementos = 0;
 
   ngOnInit(): void {
     this.carregarCategorias();
   }
 
   private carregarCategorias(): void {
-    this.categoriaService.listar().subscribe((response) => {
-      this.categorias = response;
-
-      this.categoriasFiltradas = [...response];
-    });
+    this.categoriaService
+      .listar(this.paginaAtual, this.itensPorPagina, this.termoPesquisa)
+      .subscribe((response: PageResponse<CategoriaProdutoResponse>) => {
+        this.categorias = response.content;
+        this.totalPaginas = response.totalPages;
+        this.totalElementos = response.totalElements;
+      });
   }
 
   pesquisar(): void {
-    const termo = this.termoPesquisa.trim().toLowerCase();
-
-    if (!termo) {
-      this.categoriasFiltradas = [...this.categorias];
-
-      this.paginaAtual = 1;
-
-      return;
-    }
-
-    this.categoriasFiltradas = this.categorias.filter(
-      (categoria) =>
-        categoria.nome.toLowerCase().includes(termo) ||
-        (categoria.descricao ?? '').toLowerCase().includes(termo),
-    );
-
-    this.paginaAtual = 1;
-  }
-
-  get categoriasPaginadas(): CategoriaProdutoResponse[] {
-    const inicio = (this.paginaAtual - 1) * this.itensPorPagina;
-
-    const fim = inicio + this.itensPorPagina;
-
-    return this.categoriasFiltradas.slice(inicio, fim);
-  }
-
-  get totalPaginas(): number {
-    return Math.max(1, Math.ceil(this.categoriasFiltradas.length / this.itensPorPagina));
+    this.paginaAtual = 0;
+    this.carregarCategorias();
   }
 
   paginaAnterior(): void {
-    if (this.paginaAtual > 1) {
+    if (this.paginaAtual > 0) {
       this.paginaAtual--;
+      this.carregarCategorias();
     }
   }
 
   proximaPagina(): void {
-    if (this.paginaAtual < this.totalPaginas) {
+    if (this.paginaAtual < this.totalPaginas - 1) {
       this.paginaAtual++;
+      this.carregarCategorias();
     }
   }
 }

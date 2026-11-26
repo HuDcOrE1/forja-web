@@ -12,6 +12,8 @@ import { MatInputModule } from '@angular/material/input';
 
 import { ProdutoResponse } from '../../../core/models/produto-response';
 
+import { normalizarTexto } from '../../utils/texto.util';
+
 @Component({
   selector: 'app-produto-autocomplete',
   standalone: true,
@@ -29,7 +31,7 @@ export class ProdutoAutocompleteComponent {
   filtro = '';
 
   get produtosFiltrados(): ProdutoResponse[] {
-    const termo = this.filtro.toLowerCase().trim();
+    const termo = normalizarTexto(this.filtro.trim());
 
     if (!termo) {
       return this.produtos;
@@ -37,7 +39,8 @@ export class ProdutoAutocompleteComponent {
 
     return this.produtos.filter(
       (produto) =>
-        produto.nome.toLowerCase().includes(termo) || produto.codigo.toLowerCase().includes(termo),
+        normalizarTexto(produto.nome).includes(termo) ||
+        normalizarTexto(produto.codigo).includes(termo),
     );
   }
 

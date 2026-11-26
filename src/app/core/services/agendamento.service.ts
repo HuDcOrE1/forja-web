@@ -10,6 +10,8 @@ import { AgendamentoRequest } from '../models/agendamento-request';
 
 import { AgendamentoResponse } from '../models/agendamento-response';
 
+import { PageResponse } from '../models/page-response';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -18,8 +20,19 @@ export class AgendamentoService {
 
   private readonly API = `${environment.apiUrl}/agendamentos`;
 
-  listar(): Observable<AgendamentoResponse[]> {
-    return this.http.get<AgendamentoResponse[]>(this.API);
+  listar(page = 0, size = 20, termo?: string): Observable<PageResponse<AgendamentoResponse>> {
+    const params: Record<string, string> = {
+      page: String(page),
+      size: String(size),
+    };
+
+    if (termo?.trim()) {
+      params['termo'] = termo;
+    }
+
+    return this.http.get<PageResponse<AgendamentoResponse>>(this.API, {
+      params,
+    });
   }
 
   obterPorId(id: number): Observable<AgendamentoResponse> {

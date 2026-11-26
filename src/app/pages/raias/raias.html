@@ -17,19 +17,24 @@
   />
 </div>
 
-<app-raia-list [raias]="raiasPaginadas"> </app-raia-list>
+<app-raia-list [raias]="raias"> </app-raia-list>
 
 <div class="pagination">
-  <button type="button" (click)="paginaAnterior()" [disabled]="paginaAtual === 1">Anterior</button>
+  <button type="button" (click)="paginaAnterior()" [disabled]="paginaAtual === 0">Anterior</button>
 
   <span>
     Página
-    {{ paginaAtual }}
+    {{ paginaAtual + 1 }}
     de
-    {{ totalPaginas }}
+    {{ totalPaginas || 1 }}
   </span>
 
-  <button type="button" (click)="proximaPagina()" [disabled]="paginaAtual === totalPaginas">
+  <button type="button" (click)="proximaPagina()" [disabled]="paginaAtual >= totalPaginas - 1">
     Próxima
   </button>
+</div>
+
+<div class="resultado-info">
+  Total de registros:
+  <strong>{{ totalElementos }}</strong>
 </div>

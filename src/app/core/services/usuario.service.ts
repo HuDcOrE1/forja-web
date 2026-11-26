@@ -10,6 +10,8 @@ import { UsuarioRequest } from '../models/usuario-request';
 
 import { UsuarioResponse } from '../models/usuario-response';
 
+import { PageResponse } from '../models/page-response';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -18,8 +20,13 @@ export class UsuarioService {
 
   private readonly API = `${environment.apiUrl}/usuarios`;
 
-  listar(): Observable<UsuarioResponse[]> {
-    return this.http.get<UsuarioResponse[]>(this.API);
+  listar(page = 0, size = 20): Observable<PageResponse<UsuarioResponse>> {
+    return this.http.get<PageResponse<UsuarioResponse>>(this.API, {
+      params: {
+        page: String(page),
+        size: String(size),
+      },
+    });
   }
 
   obterPorId(id: number): Observable<UsuarioResponse> {

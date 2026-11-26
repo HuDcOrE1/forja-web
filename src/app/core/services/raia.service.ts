@@ -10,6 +10,8 @@ import { RaiaRequest } from '../models/raia-request';
 
 import { RaiaResponse } from '../models/raia-response';
 
+import { PageResponse } from '../models/page-response';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -18,8 +20,23 @@ export class RaiaService {
 
   private readonly API = `${environment.apiUrl}/raias`;
 
-  listar(): Observable<RaiaResponse[]> {
-    return this.http.get<RaiaResponse[]>(this.API);
+  listar(page = 0, size = 20, termo?: string): Observable<PageResponse<RaiaResponse>> {
+    const params: Record<string, string> = {
+      page: String(page),
+      size: String(size),
+    };
+
+    if (termo?.trim()) {
+      params['termo'] = termo;
+    }
+
+    return this.http.get<PageResponse<RaiaResponse>>(this.API, {
+      params,
+    });
+  }
+
+  listarOpcoes(): Observable<RaiaResponse[]> {
+    return this.http.get<RaiaResponse[]>(`${this.API}/opcoes`);
   }
 
   obterPorId(id: number): Observable<RaiaResponse> {

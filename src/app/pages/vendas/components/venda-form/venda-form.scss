@@ -440,6 +440,21 @@ form {
   }
 }
 
+@media (max-width: 768px) {
+  .item-row,
+  .pagamento-row {
+    padding: 0.75rem;
+  }
+
+  .btn-danger {
+    width: 100%;
+  }
+
+  .financeiro-card {
+    width: 100%;
+  }
+}
+
 .btn-danger {
   width: 42px;
 

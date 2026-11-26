@@ -8,6 +8,8 @@ import { RouterLink } from '@angular/router';
 
 import { RaiaResponse } from '../../core/models/raia-response';
 
+import { PageResponse } from '../../core/models/page-response';
+
 import { RaiaService } from '../../core/services/raia.service';
 
 import { RaiaListComponent } from './components/raia-list/raia-list';
@@ -24,66 +26,46 @@ export class RaiasComponent implements OnInit {
 
   raias: RaiaResponse[] = [];
 
-  raiasFiltradas: RaiaResponse[] = [];
-
   termoPesquisa = '';
 
-  paginaAtual = 1;
+  paginaAtual = 0;
 
   itensPorPagina = 10;
+
+  totalPaginas = 0;
+
+  totalElementos = 0;
 
   ngOnInit(): void {
     this.carregarRaias();
   }
 
   private carregarRaias(): void {
-    this.raiaService.listar().subscribe((response) => {
-      this.raias = response;
-
-      this.raiasFiltradas = [...response];
-    });
+    this.raiaService
+      .listar(this.paginaAtual, this.itensPorPagina, this.termoPesquisa)
+      .subscribe((response: PageResponse<RaiaResponse>) => {
+        this.raias = response.content;
+        this.totalPaginas = response.totalPages;
+        this.totalElementos = response.totalElements;
+      });
   }
 
   pesquisar(): void {
-    const termo = this.termoPesquisa.trim().toLowerCase();
-
-    if (!termo) {
-      this.raiasFiltradas = [...this.raias];
-
-      this.paginaAtual = 1;
-
-      return;
-    }
-
-    this.raiasFiltradas = this.raias.filter(
-      (raia) =>
-        String(raia.numero).includes(termo) || (raia.descricao ?? '').toLowerCase().includes(termo),
-    );
-
-    this.paginaAtual = 1;
-  }
-
-  get raiasPaginadas(): RaiaResponse[] {
-    const inicio = (this.paginaAtual - 1) * this.itensPorPagina;
-
-    const fim = inicio + this.itensPorPagina;
-
-    return this.raiasFiltradas.slice(inicio, fim);
-  }
-
-  get totalPaginas(): number {
-    return Math.max(1, Math.ceil(this.raiasFiltradas.length / this.itensPorPagina));
+    this.paginaAtual = 0;
+    this.carregarRaias();
   }
 
   paginaAnterior(): void {
-    if (this.paginaAtual > 1) {
+    if (this.paginaAtual > 0) {
       this.paginaAtual--;
+      this.carregarRaias();
     }
   }
 
   proximaPagina(): void {
-    if (this.paginaAtual < this.totalPaginas) {
+    if (this.paginaAtual < this.totalPaginas - 1) {
       this.paginaAtual++;
+      this.carregarRaias();
     }
   }
 }

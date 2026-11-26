@@ -10,6 +10,8 @@ import { UsuarioService } from '../../core/services/usuario.service';
 
 import { UsuarioResponse } from '../../core/models/usuario-response';
 
+import { PageResponse } from '../../core/models/page-response';
+
 import { UsuarioListComponent } from './components/usuario-list/usuario-list';
 
 @Component({
@@ -24,13 +26,39 @@ export class UsuariosComponent implements OnInit {
 
   usuarios: UsuarioResponse[] = [];
 
+  paginaAtual = 0;
+
+  itensPorPagina = 20;
+
+  totalPaginas = 0;
+
+  totalElementos = 0;
+
   ngOnInit(): void {
     this.carregarUsuarios();
   }
 
-  private carregarUsuarios(): void {
-    this.usuarioService.listar().subscribe((usuarios) => {
-      this.usuarios = usuarios;
-    });
+  carregarUsuarios(): void {
+    this.usuarioService
+      .listar(this.paginaAtual, this.itensPorPagina)
+      .subscribe((response: PageResponse<UsuarioResponse>) => {
+        this.usuarios = response.content;
+        this.totalPaginas = response.totalPages;
+        this.totalElementos = response.totalElements;
+      });
+  }
+
+  paginaAnterior(): void {
+    if (this.paginaAtual > 0) {
+      this.paginaAtual--;
+      this.carregarUsuarios();
+    }
+  }
+
+  proximaPagina(): void {
+    if (this.paginaAtual < this.totalPaginas - 1) {
+      this.paginaAtual++;
+      this.carregarUsuarios();
+    }
   }
 }

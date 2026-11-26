@@ -1,14 +1,23 @@
 <app-toast></app-toast>
 <div class="layout">
-  <app-header />
+  <app-header (menuToggle)="toggleSidebar()" />
 
-  <div class="content-area">
-    <div class="sidebar">
-      <app-sidebar />
-    </div>
+  <div class="content-area" [class.sidebar-open]="sidebarOpen">
+    <button
+      type="button"
+      class="sidebar-backdrop"
+      (click)="closeSidebar()"
+      aria-label="Fechar menu"
+    ></button>
+
+    <aside class="sidebar">
+      <app-sidebar (click)="closeSidebar()" />
+    </aside>
 
     <div class="content">
       <router-outlet />
     </div>
   </div>
+
+  <app-footer />
 </div>

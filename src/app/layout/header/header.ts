@@ -1,21 +1,24 @@
-import { Component, inject } from '@angular/core';
+import { Component, EventEmitter, Output, inject } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
 
 import { Router } from '@angular/router';
 
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, MatToolbarModule],
+  imports: [CommonModule, MatToolbarModule, MatIconModule, MatButtonModule],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
 export class HeaderComponent {
+  @Output() menuToggle = new EventEmitter<void>();
   private readonly authService = inject(AuthService);
 
   private readonly router = inject(Router);

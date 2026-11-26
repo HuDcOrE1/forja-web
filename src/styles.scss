@@ -33,6 +33,144 @@ body {
   // Reset the user agent margin.
   margin: 0;
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.table-container,
+.grafico-card,
+.section-card,
+mat-card {
+  max-width: 100%;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.table-container {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 992px) {
+  .graficos,
+  .dashboard-analytics,
+  .dashboard-strategic,
+  .cards,
+  .kpis,
+  .filtros-grid,
+  .form-grid,
+  .perfil-grid,
+  .dados-grid,
+  .detalhes-grid,
+  .venda-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grafico {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  .page-header,
+  .section-header,
+  .actions,
+  .acoes,
+  .pagination {
+    flex-wrap: wrap;
+  }
+
+  .page-header {
+    width: 100%;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .btn-primary,
+  .btn-danger,
+  .btn-finalizar,
+  .pagination button {
+    min-height: 44px;
+  }
+
+  .filtros input,
+  .filtros-grid input,
+  .filtros-grid select {
+    max-width: 100%;
+  }
+
+  .section-card,
+  .card,
+  .grafico-card,
+  mat-card {
+    border-radius: 10px;
+    padding: 1rem;
+  }
+
+  .graficos {
+    margin-top: 1rem;
+  }
+
+  .grafico {
+    height: 220px;
+  }
+
+  .table-container {
+    width: 100%;
+  }
+
+  .pagination {
+    gap: 0.5rem;
+  }
+
+  .pagination span {
+    width: 100%;
+    text-align: center;
+  }
+
+  .toast {
+    right: 12px !important;
+    left: 12px !important;
+    bottom: 12px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .login-card {
+    width: min(400px, calc(100vw - 1.5rem)) !important;
+  }
+}
 /* You can add global styles to this file, and also import other style files */
 
 html, body { height: 100%; }

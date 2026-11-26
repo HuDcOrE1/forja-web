@@ -94,7 +94,7 @@ export class AgendamentoFormComponent implements OnInit {
   }
 
   private carregarRaias(): void {
-    this.raiaService.listar().subscribe((response: RaiaResponse[]) => {
+    this.raiaService.listarOpcoes().subscribe((response: RaiaResponse[]) => {
       this.raias = response;
     });
   }

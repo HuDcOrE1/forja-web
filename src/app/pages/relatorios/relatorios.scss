@@ -208,6 +208,14 @@ table {
     }
   }
 
+  .tabela-wrapper {
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  table {
+    min-width: 720px;
+  }
+
   .exportacao {
     align-items: stretch;
     flex-direction: column;
